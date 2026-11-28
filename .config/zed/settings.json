@@ -4,6 +4,7 @@
   "buffer_font_size": 20,
   "ui_font_size": 17,
   "buffer_line_height": { "custom": 1 },
+  "title_bar": { "show": "never" },
   "tab_bar": { "show": false },
   "tabs": { "file_icons": true, "git_status": true, "show_diagnostics": "all" },
   "toolbar": { "breadcrumbs": true, "quick_actions": false },
