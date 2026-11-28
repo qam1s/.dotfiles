@@ -32,6 +32,7 @@
   },
   "scrollbar": { "axes": { "horizontal": false } },
   "scroll_beyond_last_line": "off",
+  "cursor_blink": false,
   "inline_code_actions": false,
   "unstable.ui_density": "compact",
   "markdown_preview": { "limit_content_width": false },
