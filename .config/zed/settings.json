@@ -19,7 +19,7 @@
   "terminal": {
     "font_size": 17,
     "cursor_shape": "bar",
-    "default_height": 732,
+    "default_height": 777,
     "copy_on_select": true,
   },
   "bottom_dock_layout": "full",
