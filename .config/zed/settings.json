@@ -38,10 +38,10 @@
   "markdown_preview": { "limit_content_width": false },
   "agent": {
     "dock": "right",
+    "flexible": false,
+    "default_width": 999999,
     "terminal_init_command": "opencode",
-    "default_model": { "provider": "opencode", "model": "go/deepseek-flash" },
   },
-  "edit_predictions": { "mode": "subtle", "provider": "codestral" },
   "telemetry": { "diagnostics": false, "metrics": false },
   "file_scan_exclusions": [
     "**/__pycache__",
