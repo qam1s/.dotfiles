@@ -1,0 +1,87 @@
+:root {
+    --color-dark-primary: #1c1c1c;
+    --color-dark-secondary: #2d2d2d;
+    --color-white: #fff;
+    --color-active: #6699cc;
+    --color-urgent: #8f0a0a;
+
+    --margin-lg: 1em;
+    --margin-sm: 0.5em;
+}
+
+* {
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    background-image: none;
+    font-family: "AtkynsonMono Nerd Font Mono", "JetBrainsMono Nerd Font", monospace;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 0;
+    margin: 0;
+}
+
+scale > trough {
+    background-color: var(--color-dark-secondary);
+}
+
+scale > trough > highlight {
+    background-color: var(--color-active);
+    border-style: solid;
+    border-color: var(--color-active);
+    border-width: 0.2em;
+}
+
+scale > trough > slider {
+    background-color: var(--color-white);
+}
+
+switch > slider {
+    background-color: var(--color-white);
+}
+
+switch:checked {
+    background-color: var(--color-active);
+}
+
+switch:not(:checked) {
+  background-color: var(--color-dark-secondary);
+}
+
+#bar, popover, popover contents, calendar, popover .view {
+    background-color: var(--color-dark-primary);
+}
+
+box, button, label {
+    background-color: #0000;
+    color: #aaaaaa;
+}
+
+button {
+    padding: 0;
+}
+
+button:hover, button:active, *:selected {
+    background-color: var(--color-dark-secondary);
+}
+
+#end > * + *, #center > * + * {
+    margin: 0;
+}
+
+.sep {
+    color: #aaaaaa;
+    font-weight: bold;
+    font-family: "AtkynsonMono Nerd Font Mono", monospace;
+    margin: 0;
+    padding: 0;
+}
+
+.popup-clock .calendar-clock {
+    font-size: 2.0em;
+}
+
+.popup-clock .calendar .today {
+    background-color: var(--color-active);
+}
+
