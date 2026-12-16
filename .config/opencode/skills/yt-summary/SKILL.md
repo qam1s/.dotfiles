@@ -1,10 +1,6 @@
 ---
 name: yt-summary
 description: Summarize YouTube videos via yt-dlp subtitles. Triggers on youtube.com/watch, youtu.be links, or requests like summarize this video.
-version: 1.1.0
-author: qam1s
-license: MIT
-platforms: [linux]
 ---
 
 # YouTube Summary via yt-dlp
