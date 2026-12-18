@@ -88,16 +88,6 @@ config.keys = {
         end),
     },
     {
-        key = "Tab",
-        mods = "CTRL",
-        action = act.DisableDefaultAssignment,
-    },
-    {
-        key = "Tab",
-        mods = "CTRL|SHIFT",
-        action = act.DisableDefaultAssignment,
-    },
-    {
         key = "LeftArrow",
         mods = "CTRL|SHIFT",
         action = act.DisableDefaultAssignment,
@@ -116,11 +106,6 @@ config.keys = {
         key = "DownArrow",
         mods = "CTRL|SHIFT",
         action = act.DisableDefaultAssignment,
-    },
-    {
-        key = "s",
-        mods = "CTRL",
-        action = act.SendString("~/.sysinfo.sh\n"),
     },
     {
         key = "z",
