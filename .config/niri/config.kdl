@@ -6,7 +6,6 @@ input {
     keyboard {
         xkb {
             layout "us,ru"
-            options "grp:alt_shift_toggle"
         }
     }
     touchpad {
@@ -25,19 +24,15 @@ animations {
     off
 }
 layout {
-    preset-column-widths {
-        proportion 0.5
-        proportion 1.0
-    }
+    default-column-width { proportion 0.5; }
     gaps 0
     focus-ring {
         width 0
-        active-color "#000000"
     }
 }
 window-rule {
     match app-id=".*"
-    open-maximized true
+    open-fullscreen true
     open-focused true
 }
 cursor {
@@ -54,8 +49,7 @@ binds {
     Mod+D { spawn "fuzzel"; }
     Mod+H { spawn "ironbar" "bar" "bar" "toggle-visible"; }
     Mod+O { toggle-overview; }
-    Mod+F { switch-preset-column-width; }
-    Mod+Shift+F { fullscreen-window; }
+    Mod+F { fullscreen-window; }
     Mod+Q repeat=false { close-window; }
     Mod+Space { screenshot; }
     Mod+Down { focus-monitor-down; }
