@@ -1,5 +1,5 @@
 :root {
-    --color-dark-primary: #1c1c1c;
+    --color-dark-primary: #24273a;
     --color-dark-secondary: #2d2d2d;
     --color-white: #fff;
     --color-active: #6699cc;
@@ -52,9 +52,13 @@ switch:not(:checked) {
     background-color: var(--color-dark-primary);
 }
 
+#bar {
+    border: 1px solid #939ab7;
+}
+
 box, button, label {
     background-color: #0000;
-    color: #aaaaaa;
+    color: #939ab7;
 }
 
 button {
@@ -70,7 +74,7 @@ button:hover, button:active, *:selected {
 }
 
 .sep {
-    color: #aaaaaa;
+    color: #939ab7;
     font-weight: bold;
     font-family: "AtkynsonMono Nerd Font Mono", monospace;
     margin: 0;

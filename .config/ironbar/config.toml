@@ -1,24 +1,14 @@
-position = "top"
+[monitors."eDP-1"]
+position = "bottom"
 height = 24
-layer = "top"
+layer = "overlay"
 name = "bar"
 start_hidden = true
 anchor_to_edges = true
 exclusive_zone = true
 
-[[center]]
+[[monitors."eDP-1".center]]
 type = "script"
 cmd = "/home/qam1s/.config/ironbar/scripts/sys.sh"
-mode = "poll"
-interval = 1000
-
-[[center]]
-type = "label"
-label = "    ┃    "
-class = "sep"
-
-[[center]]
-type = "script"
-cmd = "/home/qam1s/.config/ironbar/scripts/snd.sh"
 mode = "poll"
 interval = 1000

@@ -31,8 +31,17 @@ else
     bat="--"
 fi
 
+vol=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null)
+if [[ -z $vol ]]; then
+    snd="--"
+elif grep -q MUTED <<<"$vol"; then
+    snd="MUTE"
+else
+    snd=$(awk '{ printf "%.0f", $2 * 100 }' <<<"$vol")
+fi
+
 item() {
-    local lbl=$1 val=$2 color='#aaaaaa' vtext
+    local lbl=$1 val=$2 color='#939ab7' vtext
     if [[ $val == *[^0-9]* ]]; then
         vtext=$(printf '%3s' "$val")
     else
@@ -48,9 +57,9 @@ item() {
     printf '<span foreground="%s">%s: %s</span>' "$color" "$lbl" "$vtext"
 }
 
-SEP='    <span foreground="#aaaaaa" weight="bold">┃</span>    '
+SEP='    <span foreground="#939ab7" weight="bold">┃</span>    '
 
-printf '%s%s%s%s%s%s%s%s%s' \
+printf '%s%s%s%s%s%s%s%s%s%s%s' \
     "$(item CPU "$cpu")" "$SEP" "$(item RAM "$ram")" "$SEP" \
     "$(item SWP "$swp")" "$SEP" "$(item DSK "$dsk")" "$SEP" \
-    "$(item BAT "$bat" plain)"
+    "$(item BAT "$bat" plain)" "$SEP" "$(item SND "$snd" plain)"
