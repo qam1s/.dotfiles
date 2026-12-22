@@ -6,6 +6,7 @@ image/jpeg=imv.desktop
 image/jpg=imv.desktop
 image/gif=imv.desktop
 image/bmp=imv.desktop
+image/svg+xml=imv.desktop
 text/plain=dev.zed.Zed.desktop
 text/x-script.python=dev.zed.Zed.desktop
 text/x-shellscript=dev.zed.Zed.desktop

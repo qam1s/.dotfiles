@@ -4,6 +4,7 @@
 ..config/
 ├── fish/
 ├── fuzzel/
+├── imv/
 ├── ironbar/
 ├── mako/
 ├── niri/
