@@ -1,6 +1,6 @@
 {
   "theme": { "name": "catppuccin-macchiato" },
-  "session": { "sidebar": "hide", "tps": false },
+  "session": { "sidebar": "hide", "tps": false, "submit_scroll": "keep" },
   "tabs": { "mode": "off" },
   "prompt": { "editor": false },
   "cursor": { "style": "default" },
