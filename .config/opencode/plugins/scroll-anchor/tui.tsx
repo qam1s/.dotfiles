@@ -36,6 +36,7 @@ type Patch = {
   original: any;
   own: boolean;
   count: number;
+  position?: number;
   restored: boolean;
 };
 
@@ -176,8 +177,15 @@ export default Plugin.define({
       const original = scroll.scrollTo;
       const patch: Patch = { original, own, count: 0, restored: false };
       try {
-        scroll.scrollTo = function () {
+        scroll.scrollTo = function (position: unknown) {
           patch.count++;
+          const y =
+            typeof position === "number"
+              ? position
+              : position && typeof position === "object"
+                ? (position as { y?: unknown }).y
+                : undefined;
+          if (typeof y === "number" && Number.isFinite(y)) patch.position = y;
         } as any;
         return patch;
       } catch {
@@ -297,7 +305,8 @@ export default Plugin.define({
           return nextFrame();
         }
         const maxScroll = Math.max(0, scroll.scrollHeight - (scroll.viewport?.height ?? 0));
-        const targetY = current.targetY ?? 0;
+        const targetY = patch.position ?? current.targetY ?? 0;
+        current.targetY = targetY;
         if (maxScroll + 0.5 >= targetY || (current.slackPushes ?? 0) >= MAX_SLACK_PUSHES) {
           restorePatch(current);
           const from = scroll.scrollTop;
@@ -310,6 +319,7 @@ export default Plugin.define({
           return nextFrame();
         }
         patch.count = 0;
+        patch.position = undefined;
         current.slackPushes = (current.slackPushes ?? 0) + 1;
         current.waitFrames = 0;
         current.lastDispatch = now;
