@@ -35,6 +35,17 @@ if status is-interactive
     bind -M visual -m default delete 'commandline -f kill-selection; commandline -f end-selection; commandline -f repaint'
     bind -M visual -m default '' kill-selection end-selection self-insert repaint
     bind -M visual -m default space kill-selection end-selection self-insert expand-abbr repaint
+
+    if not functions -q __original_fish_paste
+        functions --copy __fish_paste __original_fish_paste
+    end
+    function __fish_paste
+        if test "$fish_bind_mode" = visual
+            commandline -f kill-selection end-selection
+            set fish_bind_mode default
+        end
+        __original_fish_paste $argv
+    end
 end
 
 fish_add_path $HOME/.local/bin
