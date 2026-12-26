@@ -2,9 +2,9 @@ local wezterm = require("wezterm")
 local act = wezterm.action
 local config = wezterm.config_builder()
 
-local function is_yazi(pane)
+local function fg_matches(pane, name)
     local fg = pane:get_foreground_process_name() or ""
-    return fg:find("yazi") ~= nil
+    return fg:find(name, 1, true) ~= nil
 end
 
 local copy_mode = wezterm.gui.default_key_tables().copy_mode
@@ -53,7 +53,7 @@ config.keys = {
         key = "v",
         mods = "CTRL",
         action = wezterm.action_callback(function(window, pane)
-            if is_yazi(pane) then
+            if fg_matches(pane, "yazi") or fg_matches(pane, "opencode") then
                 window:perform_action(act.SendKey({ key = "v", mods = "CTRL" }), pane)
             else
                 window:perform_action(act.PasteFrom("Clipboard"), pane)
