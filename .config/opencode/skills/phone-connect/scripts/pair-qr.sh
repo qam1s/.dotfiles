@@ -31,7 +31,3 @@ PY
 
 echo "URL: $chosen"
 echo "QR: $OUT"
-
-if [[ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]]; then
-  nohup xdg-open "$OUT" >/dev/null 2>&1 &
-fi

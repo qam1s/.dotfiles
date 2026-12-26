@@ -5,4 +5,10 @@ description: Connect OpenCode from a phone via a one-time pairing link and QR co
 
 # Connect from Phone
 
-Run `scripts/pair-qr.sh` from this skill's directory. The script prints the link, saves the QR to `/tmp/opencode/opencode-qr.png`, and opens it when a display is available.
+Show the QR code directly in the chat using the TUI inline-image fence, and include the link as text too:
+
+````markdown
+```image
+/tmp/opencode/pair-qr.png
+```
+````
