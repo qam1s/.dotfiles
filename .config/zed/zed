@@ -1,0 +1,22 @@
+#!/bin/bash
+
+set -u
+
+db="$HOME/.local/share/zed/db/0-stable/db.sqlite"
+
+if ! pgrep -x zed-editor >/dev/null 2>&1 && [ -f "$db" ]; then
+  sqlite3 "$db" <<'SQL' >/dev/null 2>&1 || true
+.timeout 2000
+UPDATE workspaces
+SET right_dock_visible = 0
+WHERE right_dock_active_panel = 'AgentPanel'
+  AND right_dock_visible IS NOT 0;
+UPDATE kv_store
+SET value = json_set(value, '$.right.visible', json('false'))
+WHERE key = 'default_dock_state'
+  AND json_extract(value, '$.right.active_panel') = 'AgentPanel'
+  AND COALESCE(json_extract(value, '$.right.visible'), 0) != 0;
+SQL
+fi
+
+exec zeditor "$@"
