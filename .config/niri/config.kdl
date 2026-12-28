@@ -1,4 +1,4 @@
-spawn-at-startup "sh" "-c" "bash ~/.start.sh & firefox & ironbar & sleep 2 && zeditor"
+spawn-sh-at-startup r#"bash ~/.start.sh & firefox & ironbar & niri msg --json event-stream 2>/dev/null | grep -m1 -F '"app_id":"firefox"' >/dev/null; zed"#
 hotkey-overlay {
     skip-at-startup
 }
@@ -35,6 +35,10 @@ window-rule {
     open-fullscreen true
     open-focused true
 }
+window-rule {
+    match app-id="dev.zed.Zed" at-startup=true
+    open-focused false
+}
 cursor {
     hide-after-inactive-ms 4444
 }
@@ -42,7 +46,7 @@ screenshot-path "~/screen_%Y-%m-%d_%H-%M-%S.png"
 binds {
     Mod+Return { spawn "wezterm"; }
     Mod+B { spawn "firefox"; }
-    Mod+Z { spawn "zeditor"; }
+    Mod+Z { spawn "zed"; }
     Mod+A { spawn "wezterm" "-e" "opencode"; }
     Mod+M { spawn "wezterm" "-e" "yazi"; }
     Mod+V { spawn "wezterm" "-e" "kvn"; }
