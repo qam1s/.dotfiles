@@ -11,6 +11,7 @@ if status is-interactive
     bind -m visual shift-down 'commandline -f begin-selection; commandline -f down-line'
     bind -m visual shift-home 'commandline -f begin-selection; commandline -f beginning-of-line'
     bind -m visual shift-end 'commandline -f begin-selection; commandline -f end-of-line'
+    bind -m visual ctrl-a 'commandline -f beginning-of-buffer; commandline -f begin-selection; commandline -f end-of-buffer'
 
     bind -M visual shift-left backward-char
     bind -M visual shift-right forward-char
@@ -22,6 +23,7 @@ if status is-interactive
     bind -M visual shift-down down-line
     bind -M visual shift-home beginning-of-line
     bind -M visual shift-end end-of-line
+    bind -M visual ctrl-a 'commandline -f beginning-of-buffer; commandline -f begin-selection; commandline -f end-of-buffer'
 
     bind -M visual -m default left 'commandline -f end-selection; commandline -f backward-char'
     bind -M visual -m default right 'commandline -f end-selection; commandline -f forward-char'
