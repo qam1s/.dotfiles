@@ -4,7 +4,6 @@
     "bindings": {
       "ctrl-e": "project_panel::ToggleFocus",
       "ctrl-@": "terminal_panel::Toggle",
-      "ctrl-^": "workspace::NewTerminal",
       "ctrl-b": "git::Branch",
       "alt-a": "workspace::ToggleRightDock",
     },
@@ -29,8 +28,8 @@
     "context": "Terminal",
     "bindings": {
       "ctrl-v": "terminal::Paste",
+      "ctrl-n": ["terminal::SendKeystroke", "ctrl-n"],
       "ctrl-z": ["terminal::SendKeystroke", "ctrl-c"],
-      "ctrl-w": "pane::CloseActiveItem",
       "pageup": "terminal::ScrollPageUp",
       "pagedown": "terminal::ScrollPageDown",
       "shift-pageup": ["terminal::SendText", "\u001b[5;2~"],
